@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} | MARKET{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-12">
+    <div class="bg-white dark:bg-gray-800 p-10 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700">
+        <h1 class="text-3xl font-black text-gray-900 dark:text-white mb-8">{{ title }}</h1>
+
+        <form action="." method="POST" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div>
+                    <label class="block mb-2 text-sm font-bold text-gray-700 dark:text-gray-300">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="p-4 bg-red-100 text-red-700 rounded-xl">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="w-full mt-4 bg-indigo-600 text-white py-4 px-6 rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100 dark:shadow-none">
+                Opublikuj ogłoszenie
+            </button>
+        </form>
+        <a href="{% url 'dashboard:index' %}" class=" float-end text-gray-500 font-bold hover:text-gray-700 transition-colors">
+            Anuluj
+        </a>
+    </div>
+
+</div>
+{% endblock %}

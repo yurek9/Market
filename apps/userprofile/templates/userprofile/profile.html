@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Profil {{ user_profile.username }} | MARKET{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-12">
+  <div
+    class="bg-gray-300 dark:bg-gray-800 rounded-3xl p-8 mb-12 shadow-sm border border-gray-200 dark:border-gray-700 flex flex-col md:flex-row items-center gap-8">
+    <div
+      class="w-24 h-24 rounded-full bg-indigo-600 flex items-center justify-center text-white text-4xl font-black shadow-lg shadow-indigo-200 dark:shadow-none">
+      {{ user_profile.username|slice:":1"|upper }}
+    </div>
+
+    <div class="text-center md:text-left flex-grow">
+      <h1 class="text-3xl font-black text-gray-900 dark:text-white">{{ user_profile.username }}</h1>
+      <p class="text-gray-500 dark:text-gray-400">Członek od: {{ user_profile.date_joined|date:"F Y" }}</p>
+      <div class="mt-4 flex flex-wrap justify-center md:justify-start gap-4">
+        <span
+          class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-4 py-1 rounded-full text-sm font-bold">
+          Ogłoszeń: {{ items.count }}
+        </span>
+      </div>
+      
+
+    </div>
+
+    {% if request.user == user_profile %}
+    <a href="{% url 'userprofile:edit_profile' %}"
+      class="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 px-6 py-3 rounded-xl font-bold hover:bg-gray-200 transition-colors">
+          Edytuj mój profil {{user_profile}}
+    </a>
+    {% endif %}
+  </div>
+  ----
+<div class="text-center md:text-left flex-grow">
+  <h1 class="text-3xl font-black text-gray-900 dark:text-white">{{ user_profile.username }}</h1>
+  <div class="w-24 h-24 rounded-full overflow-hidden bg-indigo-600">
+    <div class="w-24 h-24 rounded-full overflow-hidden bg-indigo-600">
+      {% if user_profile.profile.avatar and user_profile.profile.avatar.name != "avatars/profile.png" %}
+      <img src="{{ user_profile.profile.avatar.url }}" alt="Avatar" class="w-full h-full object-cover">
+      {% else %}
+      <div class="flex items-center justify-center h-full text-white text-4xl font-black">
+        <!--{{ user_profile.username|slice:":1"|upper }}-->
+         <img src="/media/avatars/profile.png" alt="">
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="mt-2 space-y-1">
+    {% if user_profile.profile.location %}
+    <p class="text-gray-500 dark:text-gray-400 flex items-center gap-2">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+        <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+      </svg>
+      {{ user_profile.profile.location }}
+    </p>
+    {% endif %}
+
+    {% if user_profile.profile.phone_number %}
+    <p class="text-gray-500 dark:text-gray-400 flex items-center gap-2">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+        </path>
+      </svg>
+      {{ user_profile.profile.phone_number }}
+    </p>
+    {% endif %}
+  </div>
+</div>
+ ----
+
+  <h2 class="text-2xl font-black text-gray-900 dark:text-white mb-8">Ogłoszenia tego użytkownika</h2>
+
+  {% if items %}
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    {% for item in items %}
+    <a href="{% url 'item:detail' item.id %}"
+      class="group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 dark:border-gray-700">
+      <div class="aspect-square overflow-hidden bg-gray-100 dark:bg-gray-700">
+        {% if item.image %}
+        <img src="{{ item.image.url }}"
+          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        {% endif %}
+      </div>
+      <div class="p-4">
+        <h3 class="font-bold text-gray-900 dark:text-white truncate">{{ item.name }}</h3>
+        <p class="text-indigo-600 dark:text-indigo-400 font-bold mt-1">{{ item.price }} zł</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div
+    class="text-center py-20 bg-gray-50 dark:bg-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200 dark:border-gray-700">
+    <p class="text-gray-500 dark:text-gray-400">Ten użytkownik nie ma obecnie żadnych aktywnych ogłoszeń.</p>
+  </div>
+  {% endif %}
+</div>
+
+
+
+{% endblock %}

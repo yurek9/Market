@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} | MARKET{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto px-4 py-16">
+  <div class="bg-white dark:bg-gray-800 p-10 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700">
+    <h1 class="text-3xl font-black text-gray-900 dark:text-white mb-2 text-center">{{ title }}</h1>
+    <p class="text-gray-500 dark:text-gray-400 text-center mb-8">Dołącz do naszej społeczności</p>
+
+    <form method="post" action="." class="space-y-4">
+      {% csrf_token %}
+
+      {% for field in form %}
+      <div>
+        <label class="block mb-2 text-sm font-bold text-gray-700 dark:text-gray-300">
+          {{ field.label }}
+        </label>
+
+        {{ field }}
+
+        {% if field.help_text %}
+        <p class="text-[10px] leading-relaxed text-gray-500 dark:text-gray-400 mt-1 px-1">
+          {{ field.help_text|safe }}
+        </p>
+        {% endif %}
+
+        {% for error in field.errors %}
+        <p class="text-red-500 text-xs mt-1 font-medium">{{ error }}</p>
+        {% endfor %}
+      </div>
+      {% endfor %}
+
+      {% if form.non_field_errors %}
+      <div class="p-4 bg-red-100 text-red-700 rounded-xl text-sm">
+        {{ form.non_field_errors }}
+      </div>
+      {% endif %}
+
+      <button type="submit"
+        class="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100 dark:shadow-none mt-6">
+        Zarejestruj się
+      </button>
+    </form>
+
+    <p class="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+      Masz już konto? <a href="{% url 'login' %}"
+        class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">Zaloguj się</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

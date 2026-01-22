@@ -1,0 +1,39 @@
+# --- PYTHON / DJANGO ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+.pylintrc
+
+# Środowisko wirtualne
+.venv/
+venv/
+env/
+ENV/
+
+# Pliki Django
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# --- NODE / TAILWIND CSS ---
+node_modules/
+npm-debug.log*
+.eslintcache
+*.css.map
+
+# PLIK WYNIKOWY CSS
+# Jeśli Twój serwer produkcyjny NIE MA Node.js, dodaj znak # przed linią poniżej:
+static/css/main.css
+
+# --- SEKRETY I KONFIGURACJA ---
+.env
+local_settings.py
+
+# --- IDE / SYSTEM ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

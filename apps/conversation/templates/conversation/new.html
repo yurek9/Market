@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Nowa rozmowa{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+  <h1 class="mb-6 text-3xl font-semibold dark:text-white">Rozpocznij rozmowę</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="md:col-span-1">
+      <div
+        class="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 overflow-hidden shadow-sm">
+        {% if item.image %}
+        <img src="{{ item.image.url }}" class="w-full h-48 object-cover">
+        {% endif %}
+
+        <div class="p-4">
+          <h2 class="text-lg font-bold dark:text-white">{{ item.name }}</h2>
+          <p class="text-indigo-600 font-bold text-xl">{{ item.price }} zł</p>
+          <hr class="my-3 border-gray-100 dark:border-gray-700">
+          <p class="text-sm text-gray-500 dark:text-gray-400">Sprzedający: <span class="font-semibold">
+              {{item.created_by.username }}</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="md:col-span-2">
+      <div class="bg-white dark:bg-gray-800 p-8 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm">
+        <form method="post" action=".">
+          {% csrf_token %}
+
+          <div class="space-y-4">
+            <label class="block text-gray-700 dark:text-gray-200 font-medium">Twoja pierwsza wiadomość:</label>
+            {{ form.content }}
+          </div>
+
+          {% if form.errors %}
+          <div class="mt-4 p-4 rounded-xl bg-red-100 text-red-700">
+            {{ form.errors }}
+          </div>
+          {% endif %}
+
+          <div class="mt-8 flex gap-4">
+            <button
+              class="flex-1 py-4 px-8 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition-colors font-bold text-lg">
+              Wyślij zapytanie
+            </button>
+            <a href="{% url 'item:detail' item.id %}"
+              class="py-4 px-8 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-xl font-bold hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+              Anuluj
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <p class="mt-4 text-sm text-gray-400 text-center italic">
+        Pamiętaj o zachowaniu zasad bezpieczeństwa podczas transakcji.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

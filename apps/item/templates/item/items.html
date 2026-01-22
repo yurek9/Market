@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Przeglądaj ogłoszenia | MARKET{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-12">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+    <div class="md:col-span-1 space-y-8">
+      <section>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Wyszukiwarka</h3>
+        <form method="get" action="{% url 'item:items' %}" class="flex gap-2">
+          <input type="text" name="query" value="{{ query }}" placeholder="Szukaj..."
+            class="w-full py-3 px-4 rounded-xl border border-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+          <button class="bg-indigo-600 text-white p-3 rounded-xl hover:bg-indigo-700 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <section>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Kategorie</h3>
+        <ul class="space-y-2">
+          <li>
+            <a href="{% url 'item:items' %}"
+              class="block py-2 px-4 rounded-xl transition-colors {% if not category_id %}bg-indigo-600 text-white font-bold shadow-md{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800{% endif %}">
+              Wszystkie
+            </a>
+          </li>
+          {% for category in categories %}
+          <li>
+            <a href="{% url 'item:items' %}?category={{ category.id }}{% if query %}&query={{ query }}{% endif %}"
+              class="block py-2 px-4 rounded-xl transition-colors {% if category_id == category.id %}bg-indigo-600 text-white font-bold shadow-md{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800{% endif %}">
+              {{ category.name }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+
+    <div class="md:col-span-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for item in items %}
+        <a href="{% url 'item:detail' item.id %}"
+          class="group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 dark:border-gray-700">
+          <div class="aspect-square bg-gray-100 dark:bg-gray-700 overflow-hidden">
+            {% if item.image %}
+            <img src="{{ item.image.url }}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            {% endif %}
+          </div>
+          <div class="p-4">
+            <h2 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-indigo-600 transition-colors">{{item.name }}</h2>
+            <p class="text-indigo-600 dark:text-indigo-400 font-bold mt-1">{{ item.price }} zł</p>
+            <p class="text-indigo-600 dark:text-indigo-400 font-bold mt-1"> sprzedawca:{{ item.created_by }}</p>
+          </div>
+        </a>
+        {% empty %}
+        <div class="col-span-full py-20 text-center">
+          <p class="text-gray-500 dark:text-gray-400 text-lg">Brak wyników dla podanych kryteriów.</p>
+          <a href="{% url 'item:items' %}" class="text-indigo-600 font-bold hover:underline mt-2 inline-block">Wyczyść
+            filtry</a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

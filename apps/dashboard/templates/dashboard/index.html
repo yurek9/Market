@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Moje ogłoszenia{% endblock %}
+
+{% block content %}
+<div
+  class="mt-6 p-12 text-center bg-gray-50 dark:bg-gray-900 rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700">
+  <div class="  text-center md:text-left flex-grow">
+    <h1 class="text-3xl font-black text-gray-900 dark:text-white mb-6">{{ user_profile.username }}</h1>
+    <div class="w-24 h-24 rounded-full overflow-hidden bg-indigo-600">
+
+      <div class="w-24 h-24 rounded-full overflow-hidden bg-indigo-600">
+        {% if user_profile.profile.avatar and user_profile.profile.avatar.name != "avatars/profile.png" %}
+        <img src="{{ user_profile.profile.avatar.url }}" alt="Avatar" class="w-full h-full object-cover">
+        {% else %}
+        <div class="flex items-center justify-center h-full text-white text-4xl font-black">
+          <!--{{ user_profile.username|slice:":1"|upper }}-->
+          <img src="/media/avatars/profile.png" alt="">
+        </div>
+        {% endif %}
+
+      </div>
+
+    </div>
+    <div class="mt-2 space-y-1">
+      {% if user_profile.profile.location %}
+      <p class="text-gray-500 dark:text-gray-400 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+          <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+        {{ user_profile.profile.location }}
+      </p>
+      {% endif %}
+
+      {% if user_profile.profile.phone_number %}
+      <p class="text-gray-500 dark:text-gray-400 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+          </path>
+        </svg>
+        {{ user_profile.profile.phone_number }}
+      </p>
+      {% endif %}
+    </div>
+  </div>
+      <a href="{% url 'userprofile:edit_profile' %}"
+        class="mt-4 inline-block px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700">
+        Edytuj profil
+      </a>
+  </div>
+
+
+
+<div class="pb-6">
+  <h1 class="mb-6 text-3xl font-semibold dark:text-white">Moje ogłoszenia</h1>
+
+  {% if items %}
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    {% for item in items %}
+    <div class="p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm">
+      <a href="{% url 'item:detail' item.id %}">
+        <div class="relative h-48 mb-4">
+          <img src="{{ item.image.url }}" class="w-full h-full object-cover rounded-lg">
+          <span class="absolute top-2 right-2 px-3 py-1 bg-indigo-600 text-white text-xs font-bold rounded-full">
+            {{ item.price }} zł
+          </span>
+        </div>
+        <h2 class="text-xl font-bold dark:text-white mb-2">{{ item.name }}</h2>
+      </a>
+
+      <div class="flex space-x-2 mt-4">
+        <a href="{% url 'item:edit' item.id %}"
+          class="flex-1 text-center py-2 bg-gray-100 dark:bg-gray-700 dark:text-white rounded-lg hover:bg-gray-200 transition-colors text-sm font-semibold">
+          Edytuj
+        </a>
+
+        <a href="{% url 'item:delete' item.id %}"
+          onclick="return confirm('Czy na pewno chcesz usunąć to ogłoszenie? Tej operacji nie da się cofnąć.')"
+          class="flex-1 text-center py-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors text-sm font-semibold">
+          Usuń
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div
+    class="mt-6 p-12 text-center bg-gray-50 dark:bg-gray-900 rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700">
+    <p class="text-gray-500 dark:text-gray-400 text-lg">Nie masz jeszcze żadnych wystawionych przedmiotów.</p>
+    <a href="{% url 'item:new' %}"
+      class="inline-block mt-4 px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700">
+      Dodaj pierwszy przedmiot
+    </a>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Skrzynka odbiorcza{% endblock %}
+
+{% block content %}
+----
+<!--<h1 class="mb-6 text-3xl font-semibold dark:text-white">Twoje rozmowy</h1>
+
+<div class="space-y-4">
+  {% for conversation in conversations %}
+  <a href="{% url 'conversation:detail' conversation.id %}"
+    class="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 dark:border-gray-700">
+    <div class="flex items-center space-x-4">
+      <div class="flex-shrink-0 w-16 h-16">
+        <img src="{{ conversation.item.image.url }}" class="w-full h-full object-cover rounded-lg">
+      </div>
+
+      <div class="flex-grow">
+        <h2 class="text-xl font-bold dark:text-white">{{ conversation.item.name }}</h2>
+        <p class="text-gray-500 dark:text-gray-400">
+          {% for member in conversation.members.all %}
+          {% if member != request.user %}
+          Rozmowa z: <strong>{{ member.username }}</strong>
+          {% endif %}
+          {% endfor %}
+        </p>
+        <p class="text-sm text-gray-400 mt-1">Ostatnia aktywność: {{ conversation.modified_at|timesince }} temu</p>
+      </div>
+    </div>
+  </a>
+  {% empty %}
+  <p class="text-gray-500 italic">Nie masz jeszcze żadnych wiadomości.</p>
+  {% endfor %}
+</div>-->
+----
+
+{% for conversation in conversations %}
+<a href="{% url 'conversation:detail' conversation.pk %}" class="block p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border-2
+       {% if conversation.messages.last.is_read == False and conversation.messages.last.created_by != request.user %}
+           bg-indigo-50 border-indigo-200 dark:bg-gray-700 dark:border-indigo-500
+       {% else %}
+           bg-white border-transparent dark:bg-gray-800 dark:border-gray-700
+       {% endif %} mb-4">
+
+  <div class="flex items-center space-x-4">
+    <div class="flex-shrink-0 w-16 h-16 relative">
+      <img src="{{ conversation.item.image.url }}" class="w-full h-full object-cover rounded-lg">
+
+      {% if conversation.messages.last.is_read == False and conversation.messages.last.created_by != request.user %}
+      <span
+        class="absolute -top-1 -right-1 flex h-4 w-4 bg-red-500 rounded-full border-2 border-white dark:border-gray-800"></span>
+      {% endif %}
+    </div>
+
+    <div class="flex-grow">
+      <div class="flex justify-between items-start">
+        <h2 class="text-xl font-bold dark:text-white">{{ conversation.item.name }}</h2>
+        <span class="text-xs text-gray-400">{{ conversation.modified_at|timesince }} temu</span>
+      </div>
+
+      <p
+        class="{% if conversation.messages.last.is_read == False and conversation.messages.last.created_by != request.user %}font-black text-gray-900 dark:text-white{% else %}text-gray-500 dark:text-gray-400{% endif %} truncate">
+        {{ conversation.messages.last.content }}
+      </p>
+    </div>
+  </div>
+</a>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,76 @@
+<nav class="bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20">
+            <div class="flex items-center">
+                <a href="{% url 'core:index' %}"
+                    class="text-2xl font-black text-indigo-600 dark:text-indigo-400 tracking-tighter">
+                    MARKETplace
+                </a>
+                <div class="hidden md:ml-8 md:flex md:space-x-8">
+                    <a href="{% url 'item:items' %}"
+                        class="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition-colors">Przeglądaj</a>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+
+                <button id="theme-toggle"
+                    class="p-2.5 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition-colors">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z">
+                        </path>
+                    </svg>
+                </button>
+
+                {% if request.user.is_authenticated %}
+                <a href="{% url 'item:new' %}"
+                    class="hidden sm:block bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold transition-all shadow-md shadow-indigo-100 dark:shadow-none">
+                    Wystaw przedmiot
+                </a>
+
+                <div class="h-8 w-px bg-gray-200 dark:bg-gray-700 mx-2"></div>
+
+                <a href="" class="flex items-center gap-2 group">
+                    <div
+                        class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 font-bold group-hover:ring-2 group-hover:ring-indigo-500 transition-all">
+                        {{ request.user.username|slice:":1"|upper }}
+                    </div>
+                </a>
+
+                <a href="{% url 'conversation:inbox' %}"
+                    class="relative px-6 py-3 text-lg font-semibold bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-xl hover:bg-gray-200 transition-colors">
+                    inbox
+
+                    {% if unread_conversations_count > 0 %}
+                    <span
+                        class="relative -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white shadow-lg">
+                        {{ unread_conversations_count }}
+                    </span>
+                    {% endif %}
+                </a>
+                <a href="{% url 'dashboard:index' %}">dashboard</a>
+
+                <form action="{% url 'logout' %}" method="post" class="inline">
+                    {% csrf_token %}
+                    <button type="submit"
+                        class="text-sm font-semibold text-red-500 hover:text-red-600 transition-colors">
+                        Wyloguj
+                    </button>
+                </form>
+
+                {% else %}
+                <a href="{% url 'login' %}"
+                    class="text-gray-600 dark:text-gray-300 font-bold hover:text-indigo-600 transition-colors">Zaloguj</a>
+                <a href="{% url 'signup' %}"
+                    class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-5 py-2.5 rounded-xl font-bold hover:opacity-90 transition-all">
+                    Dołącz
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>

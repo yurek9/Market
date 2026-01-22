@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Kontakt | MARKETplace{% endblock %}
+
+{% block content %}
+<main class="flex-grow bg-gray-50 dark:bg-gray-900">
+  <section class="max-w-4xl mx-auto px-6 py-16">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+
+      <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-sm">
+        <h2 class="text-2xl font-bold mb-6">Napisz do nas</h2>
+        <form method="POST" class="space-y-6">
+          {% csrf_token %} <div>
+            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Imię i nazwisko</label>
+            <input type="text" id="name" name="name" required
+              class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Adres e-mail</label>
+            <input type="email" id="email" name="email" required
+              class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Wiadomość</label>
+            <textarea id="message" name="message" rows="5" required
+              class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-all"></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full inline-flex justify-center items-center px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-md transition-all duration-200 transform active:scale-95">
+            Wyślij wiadomość
+          </button>
+        </form>
+      </div>
+
+      <div class="space-y-8">
+
+        <div class="bg-indigo-600 text-white p-8 rounded-xl shadow-sm">
+          <h3 class="text-xl font-bold mb-4">Informacje kontaktowe</h3>
+          <p class="mb-6 text-indigo-100">Jesteśmy do Twojej dyspozycji od poniedziałku do piątku w godzinach 9:00 -
+            17:00.</p>
+
+          <div class="space-y-4">
+            <div class="flex items-center space-x-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+              </svg>
+              <span>kontakt@marketplace.pl</span>
+            </div>
+            <div class="flex items-center space-x-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" />
+              </svg>
+              <span>ul. Wiejska 1, 00-001 Warszawa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+          <h3 class="text-lg font-bold mb-2">Bądź na bieżąco</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">Zapisz się, aby otrzymywać powiadomienia o
+            nowościach.</p>
+
+          <form method="POST" class="space-y-4">
+            {% csrf_token %}
+            <input type="email" required placeholder="Twój e-mail"
+              class="w-full px-4 py-3 text-sm bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-all dark:text-white">
+
+            <div class="flex items-start">
+              <input id="newsletter-consent" type="checkbox" required
+                class="mt-1 w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500 cursor-pointer">
+              <label for="newsletter-consent"
+                class="ml-3 text-xs text-gray-500 dark:text-gray-400 leading-tight cursor-pointer">
+                Zgadzam się na przetwarzanie danych zgodnie z <a href="#"
+                  class="text-indigo-600 hover:underline">polityką prywatności</a>.
+              </label>
+            </div>
+
+            <button type="submit"
+              class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg transition-all duration-200 text-sm shadow-sm active:scale-95">
+              Zapisz się
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

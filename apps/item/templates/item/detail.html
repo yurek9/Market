@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ item.name }} | MARKET{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-12">
+    <nav class="flex mb-8 text-sm font-medium text-gray-500 dark:text-gray-400">
+        <a href="{% url 'core:index' %}" class="hover:text-indigo-600 transition-colors">Home</a>
+        <span class="mx-2">/</span>
+        <a href="{% url 'item:items' %}" class="hover:text-indigo-600 transition-colors">Przedmioty</a>
+        <span class="mx-2">/</span>
+        <span class="text-gray-900 dark:text-white truncate">{{ item.name }}</span>
+    </nav>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+        <div class="md:col-span-7 lg:col-span-8">
+            <div class="bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-700">
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" class="w-full h-auto object-cover" alt="{{ item.name }}">
+                {% else %}
+                    <div class="aspect-video flex items-center justify-center bg-gray-100 dark:bg-gray-700 text-gray-400">
+                        Brak zdjęcia
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mt-8">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Opis przedmiotu</h2>
+                <div class="prose dark:prose-invert max-w-none text-gray-600 dark:text-gray-300">
+                    {% if item.description %}
+                        {{ item.description|linebreaks }}
+                    {% else %}
+                        <p class="italic">Sprzedawca nie dodał opisu do tego przedmiotu.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="md:col-span-5 lg:col-span-4">
+            <div class="sticky top-8 space-y-6">
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700">
+                    <h1 class="text-3xl font-black text-gray-900 dark:text-white mb-2">{{ item.name }}</h1>
+                    <p class="text-indigo-600 dark:text-indigo-400 text-4xl font-bold mb-6">{{ item.price }} zł</p>
+
+                    <div class="space-y-3">
+                        <p class="text-sm text-gray-500 dark:text-gray-400">
+                            Kategoria: <span class="font-semibold text-gray-900 dark:text-white">{{ item.category.name }}</span>
+                        </p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">
+                            Dodano: <span class="font-semibold text-gray-900 dark:text-white">{{ item.created_at|date:"d.m.Y" }}</span>
+                        </p>
+                    </div>
+
+                    <hr class="my-6 border-gray-100 dark:border-gray-700">
+
+                    {% if request.user == item.created_by %}
+                        <div class="grid grid-cols-2 gap-4">
+                            <a href="{% url 'item:edit' item.id %}" class="flex justify-center items-center bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white py-3 px-4 rounded-xl font-bold hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+                                Edytuj
+                            </a>
+                            <a href="{% url 'item:delete' item.id %}" class="flex justify-center items-center bg-red-100 text-red-600 py-3 px-4 rounded-xl font-bold hover:bg-red-200 transition-colors">
+                                Usuń
+                            </a>
+                        </div>
+                    {% else %}
+                        <a href="{% url 'conversation:new' item.pk %}" class="flex justify-center items-center bg-indigo-600 text-white py-4 px-6 rounded-xl font-bold hover:bg-indigo-700 transition-transform active:scale-95 shadow-lg shadow-indigo-200 dark:shadow-none">
+                            Napisz wiadomość
+                        </a>
+                    {% endif %}
+                </div>
+
+                <div class="bg-gray-50 dark:bg-gray-800/50 p-6 rounded-3xl border border-gray-100 dark:border-gray-700">
+                    <a href="{% url 'userprofile:profile' item.created_by.username %}">
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Sprzedawca</h3>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center text-indigo-600 dark:text-indigo-300 font-bold text-xl">
+                            {{ item.created_by.username|slice:":1"|upper }}
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-900 dark:text-white">{{ item.created_by.username }}</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Użytkownik MARKET</p>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flex items-center gap-4">
+        <a href="{% url 'userprofile:profile' item.created_by.username %}" class="flex items-center gap-4 group">
+            <div
+                class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-xl group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                {{ item.created_by.username|slice:":1"|upper }}
+            </div>
+            <div>
+                <p class="font-bold text-gray-900 dark:text-white group-hover:text-indigo-600 transition-colors">
+                    {{item.created_by.username }}</p>
+                <p class="text-sm text-gray-500">Zobacz profil</p>
+            </div>
+        </a>
+    </div>
+
+    {% if related_items %}
+    <div class="mt-20">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-8">Podobne ogłoszenia</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for r_item in related_items %}
+                <a href="{% url 'item:detail' r_item.id %}" class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100 dark:border-gray-700">
+                    <div class="aspect-video bg-gray-200 dark:bg-gray-700">
+                        {% if r_item.image %}
+                            <img src="{{ r_item.image.url }}" class="w-full h-full object-cover">
+                        {% endif %}
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-900 dark:text-white truncate">{{ r_item.name }}</h3>
+                        <p class="text-indigo-600 dark:text-indigo-400 font-bold">{{ r_item.price }} zł</p>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
