@@ -13,6 +13,7 @@
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "private": true,
   "devDependencies": {
     "autoprefixer": "^10.4.0",
     "postcss": "^8.4.0",
